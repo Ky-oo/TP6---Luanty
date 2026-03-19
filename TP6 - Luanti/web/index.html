@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luanti — Lorem Ipsum Server</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    :root { --accent: #4ade80; --dark: #0f172a; --card: #1e293b; }
+    body { background: var(--dark); color: #e2e8f0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    .hero { background: linear-gradient(135deg, #0f172a 0%, #1a3a2a 50%, #0f172a 100%); min-height: 70vh; }
+    .accent { color: var(--accent); }
+    .card-custom { background: var(--card); border: 1px solid #334155; border-radius: 1rem; }
+    .card-custom:hover { border-color: var(--accent); transform: translateY(-4px); transition: all .3s; }
+    .step-number { width: 48px; height: 48px; border-radius: 50%; background: var(--accent); color: var(--dark);
+      font-weight: 800; font-size: 1.25rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .info-badge { background: var(--card); border: 1px solid #334155; border-radius: .75rem; padding: 1rem 1.5rem; }
+    .btn-accent { background: var(--accent); color: var(--dark); font-weight: 600; border: none; }
+    .btn-accent:hover { background: #22c55e; color: var(--dark); }
+    .btn-outline-accent { border: 2px solid var(--accent); color: var(--accent); font-weight: 600; }
+    .btn-outline-accent:hover { background: var(--accent); color: var(--dark); }
+    .ai-image { border-radius: 1rem; border: 2px solid #334155; max-width: 100%; }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero d-flex align-items-center">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7">
+          <span class="badge bg-success bg-opacity-25 text-success mb-3 fs-6">
+            <i class="bi bi-circle-fill me-1" style="font-size:.5rem;vertical-align:middle"></i> Serveur en ligne
+          </span>
+          <h1 class="display-3 fw-bold mb-3">
+            Lorem Ipsum <span class="accent">Server</span>
+          </h1>
+          <p class="lead text-secondary mb-4">
+            Serveur Luanti dockerisé avec monitoring Prometheus &amp; Grafana.<br>
+            Platformer/parkour dans le cyberespace : collectez des électrons, débloquez des secteurs et trouvez votre destination !
+          </p>
+
+          <!-- Info badges -->
+          <div class="d-flex flex-wrap gap-3 mb-4">
+            <div class="info-badge">
+              <small class="text-secondary d-block">Hostname / IP</small>
+              <strong class="fs-5">localhost</strong>
+            </div>
+            <div class="info-badge">
+              <small class="text-secondary d-block">Port UDP</small>
+              <strong class="fs-5 accent">30000</strong>
+            </div>
+            <div class="info-badge">
+              <small class="text-secondary d-block">Serveur</small>
+              <strong class="fs-5">Lorem Ipsum</strong>
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap gap-3">
+            <a href="http://localhost:3000" target="_blank" class="btn btn-accent btn-lg px-4">
+              <i class="bi bi-graph-up me-2"></i>Grafana
+            </a>
+            <a href="http://localhost:9090" target="_blank" class="btn btn-outline-accent btn-lg px-4">
+              <i class="bi bi-fire me-2"></i>Prometheus
+            </a>
+          </div>
+        </div>
+        <div class="col-lg-5 text-center">
+          <!-- Image générée par IA (placeholder via pollinations.ai) -->
+          <img src="https://image.pollinations.ai/prompt/A%20cyberpunk%20digital%20cyberspace%20world%20with%20neon%20glowing%20platforms%20floating%20in%20a%20dark%20void%20with%20electric%20blue%20and%20purple%20colors%20pixel%20art%20style%20retro%20futuristic?width=600&height=600&nologo=true&seed=33"
+               alt="Glitch - Platformer cyberespace généré par IA"
+               class="ai-image shadow-lg"
+               width="500" height="500">
+          <p class="text-secondary mt-2"><small><i class="bi bi-stars me-1"></i>Image générée par IA</small></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAME INFO -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="card-custom p-4 h-100">
+            <h3 class="accent mb-3"><i class="bi bi-controller me-2"></i>Le Game</h3>
+            <table class="table table-borderless text-light mb-0">
+              <tr>
+                <td class="text-secondary" style="width:140px">Nom</td>
+                <td><strong>Glitch</strong></td>
+              </tr>
+              <tr>
+                <td class="text-secondary">Game ID</td>
+                <td><code class="accent">glitch</code></td>
+              </tr>
+              <tr>
+                <td class="text-secondary">Description</td>
+                <td>Platformer singleplayer dans le cyberespace. Vous êtes One, un bit perdu après une distorsion mystérieuse. Explorez, collectez des électrons, débloquez des secteurs et apprenez de nouvelles capacités !</td>
+              </tr>
+              <tr>
+                <td class="text-secondary">Auteur</td>
+                <td><a href="https://content.luanti.org/users/Wuzzy/" target="_blank" class="accent">Wuzzy</a></td>
+              </tr>
+              <tr>
+                <td class="text-secondary">Serveur</td>
+                <td>Lorem Ipsum — Serveur Luanti dockerisé + monitoring</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card-custom p-4 h-100">
+            <h3 class="accent mb-3"><i class="bi bi-activity me-2"></i>Monitoring</h3>
+            <p class="text-secondary">La stack d'observabilité est intégrée au déploiement Docker :</p>
+            <ul class="list-unstyled">
+              <li class="mb-2"><i class="bi bi-check-circle-fill accent me-2"></i><strong>Prometheus</strong> — collecte les métriques du serveur toutes les 5s</li>
+              <li class="mb-2"><i class="bi bi-check-circle-fill accent me-2"></i><strong>Grafana</strong> — dashboard auto-provisionné (status, lag, joueurs…)</li>
+              <li class="mb-2"><i class="bi bi-check-circle-fill accent me-2"></i><strong>Métriques exposées</strong> — scrape status, durée, uptime, map blocks, max lag</li>
+            </ul>
+            <div class="d-flex gap-2 mt-3">
+              <a href="http://localhost:3000" target="_blank" class="btn btn-sm btn-accent"><i class="bi bi-box-arrow-up-right me-1"></i>Grafana</a>
+              <a href="http://localhost:9090" target="_blank" class="btn btn-sm btn-outline-accent"><i class="bi bi-box-arrow-up-right me-1"></i>Prometheus</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW TO JOIN -->
+  <section class="py-5" style="background:#1a2332;">
+    <div class="container">
+      <h2 class="text-center fw-bold mb-5">
+        <i class="bi bi-joystick accent me-2"></i>Comment rejoindre le serveur
+      </h2>
+      <div class="row g-4 justify-content-center">
+        <div class="col-md-4">
+          <div class="card-custom p-4 text-center h-100">
+            <div class="step-number mx-auto mb-3">1</div>
+            <h5 class="fw-bold mb-2">Installer Luanti</h5>
+            <p class="text-secondary mb-0">
+              Téléchargez le client Luanti (anciennement Minetest) depuis
+              <a href="https://www.luanti.org" target="_blank" class="accent">luanti.org</a>
+              et installez-le sur votre machine.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card-custom p-4 text-center h-100">
+            <div class="step-number mx-auto mb-3">2</div>
+            <h5 class="fw-bold mb-2">Ajouter le serveur</h5>
+            <p class="text-secondary mb-0">
+              Dans l'onglet <strong>Rejoindre</strong>, entrez l'adresse
+              <code class="accent">localhost</code> et le port
+              <code class="accent">30000</code>.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card-custom p-4 text-center h-100">
+            <div class="step-number mx-auto mb-3">3</div>
+            <h5 class="fw-bold mb-2">Jouer !</h5>
+            <p class="text-secondary mb-0">
+              Créez un compte, connectez-vous et explorez le monde.<br>
+              <span class="accent fw-bold">Bon jeu !</span> 🎮
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-4 text-center text-secondary border-top border-secondary border-opacity-25">
+    <div class="container">
+      <p class="mb-1">
+        <a href="http://localhost:3000"><i class="bi bi-graph-up me-1"></i>Grafana</a>
+        <span class="mx-2">·</span>
+        <a href="http://localhost:9090"><i class="bi bi-fire me-1"></i>Prometheus</a>
+        <span class="mx-2">·</span>
+        <a href="http://localhost:8080"><i class="bi bi-house me-1"></i>Landing page</a>
+      </p>
+      <small>TP6 — Luanti Dockerisé · 2026</small>
+    </div>
+  </footer>
+
+</body>
+</html>
