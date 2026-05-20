@@ -1,0 +1,13 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - APP_ENV=dev
+
+  test:
+    build: .
+    command: npm test
+    environment:
+      - APP_ENV=test

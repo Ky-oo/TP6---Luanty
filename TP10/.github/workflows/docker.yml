@@ -1,0 +1,34 @@
+# .github/workflows/docker.yml
+name: Docker CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-test-scan:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build image
+        run: docker build -t my-app:${{ github.sha }} .
+
+      - name: Run tests
+        run: docker compose run --rm test
+
+      - name: Scan image (Trivy)
+        uses: aquasecurity/trivy-action@master
+        # A compléter : configurer Trivy pour qu'il échoue si une CVE critique est détectée
+        run: trivy image --exit-code 1 --severity CRITICAL my-app:${{ github.sha }}
+
+      - name: Generate SBOM
+        # A compléter : générer une SBOM au format CycloneDX et la sauvegarder comme artefact de build
+        run: trivy image --format cyclonedx --output sbom.json my-app:${{ github.sha }}
+
+      - name: Push to registry
+        run: |
+          echo ${{ secrets.DOCKER_PASSWORD }} | docker login -u ${{ secrets.DOCKER_USERNAME }} --password-stdin
+          docker tag my-app:${{ github.sha }} my-dockerhub-username/my-app:${{ github.sha }}
+          docker push my-dockerhub-username/my-app:${{ github.sha }}
